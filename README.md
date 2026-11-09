@@ -32,6 +32,28 @@ An access token does not grant access to all functionality of the API. Entitleme
 
 When you have a valid access token, your entitlements can be found through the `/api/info` endpoint. 
 
+By default, all tokens issued have access to the gb-nr namespace with no entitlements. Our [paid subscription packages](https://www.realtimetrains.co.uk/about/developer/) can add further entitlements. 
+
+**Note**: if you have the detailed mode entitlement, _you still need to request detailed mode on your queries_ if you want detailed mode responses.
+
+#### Available Entitlements
+
+The below section includes a list of most available entitlements within the API. Not all entitlements are available to all users. Some entitlements are retained for RTT use only and are not detailed here. 
+
+* `allowDetailed` - enables detailed mode
+* `allowAllocations` - allows access to all allocations on train service and location line up searches
+* `allowAllocationsPassenger` - as above, except restricted to train operators only available via Open Data Gemini
+* `allowAllocationComponents` - includes individual vehicle components of allocation data such as vehicle numbers 
+* `allowFullAllocationListing` - entitles access to the allocations by service/class endpoints. This may be restricted by train operator.
+* `allowFullAllocationListingPassenger` - as above, except restricted to train operators only available via Open Data Gemini 
+* `allowFreightAllocations` - requires allowAllocations, additionally provides allocations for freight trains 
+* `allowFreightAllocationComponents` - like `allowAllocationComponents`, provides individual vehicle data. 
+* `showEstimateTimeIfNoReport` - feature flag, RTT will compute an estimated time in 'No report' scenarios where possible and train still considered en-route.
+
+Some entitlements, particularly allocations if not open data, require consent from the train operator with which data is being required.
+
+The following entitlements are only available through an enterprise plan: `allowAllocations`, `allowAllocationComponents`, `allowFullAllocationListing`, `allowFreightAllocations`, `allowFreightAllocationComponents` and `showEstimateTimeIfNoReport`.
+
 ## Getting an access token
 
 You can sign up to the next-generation API at https://api-portal.rtt.io. It requires a RTT unified login account.
@@ -63,13 +85,19 @@ For example, `X-RateLimit-Limit-Hour` and `X-RateLimit-Remaining-Hour`.
 
 If you exceed your rate limit, a `429 Too Many Requests` response will be returned with a `Retry-After` header indicating the number of seconds until you can retry.
 
+You cannot access your rate limit usage from the API dashboard.
+
+## Handling Text Content
+
+Responses are always JSON (`Content-Type: application/json`) and all string values are sent in plain text with no HTML encoding. Some text originates from our [public reference data](https://github.com/realtimetrains/nr-reference-data) and can change at any time. We recommend that you appropriately escape any string inputs. 
+
 ## API Transition
 
 All existing APIs are now deprecated following the release of the new API portal. No further updates will be made to the existing portals or services.
 
 ### Deprecation and shut-down dates
 
-* https://api.rtt.io (the original portal) will be turned off on 31 September 2026
+* https://api.rtt.io is now closed.
 * https://secure.realtimetrains.co.uk (supported API) will be turned off on:
   * No cost access: 31 December 2026
   * Commercial access: 31 March 2027
